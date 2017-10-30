@@ -3,18 +3,21 @@ You can install chloecore by adding this repository in your `package.json`, by a
 ```json
   "dependencies": {
     "chloecore": "https://github.com/AperLambda/chloecore.git"
-  }```
+  }
+```
 
 Then, import `chloecore` in your code with:
 
 ```js
-var chloecore = require("chloecore");```
+var chloecore = require("chloecore");
+```
 
 
 ## Logging in on discord
 To log in, just call
 ```js
-chloecore.login("<your token>");```
+chloecore.login("<your token>");
+```
 You could also save your token in another file, for example `token.json`, then load the file using `require("./token.json")`.
 
 ## Basic command
@@ -25,7 +28,8 @@ Then, add the following code:
 ```js
 module.exports.handler = (args, context) {
   context.channel.send("Pong!");
-}```
+}
+```
 
 The commands manager, which we will setup in a moment, will load this javascript file and trigger the `handler` function (`module.exports` just means that the function will be exported and available from outside of the file). `args` is a list of arguments, which the user has sent (they are separated with spaces)
 
@@ -33,7 +37,8 @@ Now, let's setup the commands manager. In our main javascript file, where we alr
 
 ```js
 var commands_handler = chloecore.commands.group().set_prefix("&").set_commands_directory("./commands");
-commands_handler.load_commands().then().catch(console.error);```
+commands_handler.load_commands().then().catch(console.error);
+```
 
 This will first create a new instance of a **commands group** (`chloecore.commands.group()`), will then set its prefix (`set_prefix("prefix")`; prefix can be any string) and will finally set its directory, where he will be looking it for commands (`set_commands_directory`).
 
@@ -41,7 +46,8 @@ Then, we load the commands. The `load_commands()` returns a Promise, so we handl
 ```js
 commands_handler.load_commands().then(_ => {
   chloecore.login(require("./token.json"));
-}).catch(console.error);```
+}).catch(console.error);
+```
 
 ## Middleware
 
@@ -71,5 +77,6 @@ After having added those arguments to a command, the command will require them (
 module.exports.handler = (args, context) {
   console.log(args);
 };
-module.exports.args = ["<foo:int>"];```
+module.exports.args = ["<foo:int>"];
+```
 Will output, when triggered with `log 5`: `[0: "log", 1: "5", "foo": "5"]`
