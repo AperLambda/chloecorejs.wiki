@@ -63,11 +63,11 @@ The given command in the middleware will only be triggered if the middleware ret
 ## Arguments
 
 Arguments use the following syntax:
-`<argument>`: a simple, non-typed, required argument
-`[<argument>]`: a simple, non-typed, optional argument
-`<argument:type>`: a simple, typed argument
-`<argument:type 0..>`: an argument which has a minimum value (0) but no maximum value
-`<argument:type 0..5>`: an argument which has a minimum value (0) and a maximum value (5)
+* `<argument>`: a simple, non-typed, required argument
+* `[<argument>]`: a simple, non-typed, optional argument
+* `<argument:type>`: a simple, typed argument
+* `<argument:type 0..>`: an argument which has a minimum value (0) but no maximum value
+* `<argument:type 0..5>`: an argument which has a minimum value (0) and a maximum value (5)
 
 They can be easily added to a command with `module.exports.args = ["<argument>"];`
 
